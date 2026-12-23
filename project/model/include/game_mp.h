@@ -10,10 +10,10 @@
 /** @name Winner constants */
 /** @{ */
 #ifndef WIN_NONE
-#define WIN_NONE    0  /**< No winner determined yet. */
-#define WIN_PLAYER  1  /**< Player wins the round. */
-#define WIN_DEALER  2  /**< Dealer wins the round. */
-#define WIN_TIE     3  /**< Round is a tie. */
+#define WIN_NONE 0   /**< No winner determined yet. */
+#define WIN_PLAYER 1 /**< Player wins the round. */
+#define WIN_DEALER 2 /**< Dealer wins the round. */
+#define WIN_TIE 3    /**< Round is a tie. */
 #endif
 /** @} */
 

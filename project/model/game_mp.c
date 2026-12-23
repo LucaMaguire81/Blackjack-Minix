@@ -1,14 +1,15 @@
 #include <lcom/lcf.h>
 
+#include "dealer.h"
 #include "game_mp.h"
 #include "player.h"
-#include "dealer.h"
 
 #include <stdio.h>
 #include <string.h>
 
 /** @file game_mp.c
- *  @brief Implementation of multiplayer game flow: dual-player round management and winner evaluation.
+ *  @brief Implementation of multiplayer game flow: dual-player round management and winner
+ * evaluation.
  */
 
 /**
@@ -21,45 +22,47 @@
  * @param player Pointer to the player (for chip adjustment).
  * @return WIN_PLAYER, WIN_DEALER, or WIN_TIE.
  */
-static int evaluate_one_player(int player_score, int dealer_score,
-                                int player_is_bust, int player_is_bj, int dealer_is_bj,
-                                Player *player) {
-  /* Player busted — dealer wins, no chip change (bet already deducted) */
-  if (player_is_bust) return WIN_DEALER;
+static int evaluate_one_player(int player_score, int dealer_score, int player_is_bust,
+                               int player_is_bj, int dealer_is_bj, Player *player) {
+    /* Player busted — dealer wins, no chip change (bet already deducted) */
+    if (player_is_bust)
+        return WIN_DEALER;
 
-  /* Dealer blackjack beats non-blackjack hands */
-  if (dealer_is_bj && !player_is_bj) return WIN_DEALER;
+    /* Dealer blackjack beats non-blackjack hands */
+    if (dealer_is_bj && !player_is_bj)
+        return WIN_DEALER;
 
-  /* Player blackjack beats dealer non-blackjack — award 2.5x bet */
-  if (player_is_bj && !dealer_is_bj) {
-    player->chips += (int)(player->bet * 2.5);
-    return WIN_PLAYER;
-  }
+    /* Player blackjack beats dealer non-blackjack — award 2.5x bet */
+    if (player_is_bj && !dealer_is_bj) {
+        player->chips += (int)(player->bet * 2.5);
+        return WIN_PLAYER;
+    }
 
-  /* Both have blackjack — push, return original bet */
-  if (player_is_bj && dealer_is_bj) {
+    /* Both have blackjack — push, return original bet */
+    if (player_is_bj && dealer_is_bj) {
+        player->chips += player->bet;
+        return WIN_TIE;
+    }
+
+    /* Dealer busted — player wins 2x bet */
+    if (dealer_score > 21) {
+        player->chips += player->bet * 2;
+        return WIN_PLAYER;
+    }
+
+    /* Player score higher — player wins 2x bet */
+    if (player_score > dealer_score) {
+        player->chips += player->bet * 2;
+        return WIN_PLAYER;
+    }
+
+    /* Dealer score higher — dealer wins, bet is lost */
+    if (player_score < dealer_score)
+        return WIN_DEALER;
+
+    /* Equal scores — push, return original bet */
     player->chips += player->bet;
     return WIN_TIE;
-  }
-
-  /* Dealer busted — player wins 2x bet */
-  if (dealer_score > 21) {
-    player->chips += player->bet * 2;
-    return WIN_PLAYER;
-  }
-
-  /* Player score higher — player wins 2x bet */
-  if (player_score > dealer_score) {
-    player->chips += player->bet * 2;
-    return WIN_PLAYER;
-  }
-
-  /* Dealer score higher — dealer wins, bet is lost */
-  if (player_score < dealer_score) return WIN_DEALER;
-
-  /* Equal scores — push, return original bet */
-  player->chips += player->bet;
-  return WIN_TIE;
 }
 
 /**
@@ -70,17 +73,17 @@ static int evaluate_one_player(int player_score, int dealer_score,
  * @param chips Starting chip count for both players.
  */
 void initialize_game_mp(Game *game, const char *p1_name, const char *p2_name, int chips) {
-  /* Set up both players with starting chip stacks */
-  initialize_player(&game->player, p1_name, chips);
-  initialize_player(&game->player2, p2_name, chips);
-  initialize_dealer(&game->dealer);
-  initialize_deck(&game->deck);
+    /* Set up both players with starting chip stacks */
+    initialize_player(&game->player, p1_name, chips);
+    initialize_player(&game->player2, p2_name, chips);
+    initialize_dealer(&game->dealer);
+    initialize_deck(&game->deck);
 
-  game->round = 0;
-  game->winner = 0;
-  game->winner_p2 = 0;
-  game->game_over = 0;
-  game->is_multiplayer = 1;
+    game->round = 0;
+    game->winner = 0;
+    game->winner_p2 = 0;
+    game->game_over = 0;
+    game->is_multiplayer = 1;
 }
 
 /**
@@ -88,32 +91,35 @@ void initialize_game_mp(Game *game, const char *p1_name, const char *p2_name, in
  * @param game The game state.
  */
 void start_round_mp(Game *game) {
-  game->round++;
+    game->round++;
 
-  /* Clear all hands for new round */
-  reset_hand(&game->player);
-  reset_hand(&game->player2);
-  reset_hand(&game->dealer.player);
+    /* Clear all hands for new round */
+    reset_hand(&game->player);
+    reset_hand(&game->player2);
+    reset_hand(&game->dealer.player);
 
-  game->winner = 0;
-  game->winner_p2 = 0;
-  game->game_over = 0;
-  game->dealer.show_first_card = 0;
+    game->winner = 0;
+    game->winner_p2 = 0;
+    game->game_over = 0;
+    game->dealer.show_first_card = 0;
 
-  /* Shuffle deck before dealing */
-  shuffle_deck(&game->deck);
+    /* Shuffle deck before dealing */
+    shuffle_deck(&game->deck);
 
-  /* Deal initial two cards to each player and the dealer in rotation */
-  for (int i = 0; i < 2; i++) {
-    Card *card = deal_card(&game->deck);
-    if (card != NULL) add_card_to_hand(&game->player, card);
+    /* Deal initial two cards to each player and the dealer in rotation */
+    for (int i = 0; i < 2; i++) {
+        Card *card = deal_card(&game->deck);
+        if (card != NULL)
+            add_card_to_hand(&game->player, card);
 
-    card = deal_card(&game->deck);
-    if (card != NULL) add_card_to_hand(&game->player2, card);
+        card = deal_card(&game->deck);
+        if (card != NULL)
+            add_card_to_hand(&game->player2, card);
 
-    card = deal_card(&game->deck);
-    if (card != NULL) add_card_to_hand(&game->dealer.player, card);
-  }
+        card = deal_card(&game->deck);
+        if (card != NULL)
+            add_card_to_hand(&game->dealer.player, card);
+    }
 }
 
 /**
@@ -121,24 +127,20 @@ void start_round_mp(Game *game) {
  * @param game The game state.
  */
 void evaluate_winner_mp(Game *game) {
-  /* Gather bust and blackjack status for all participants */
-  int p1_bust = is_busted(&game->player);
-  int p2_bust = is_busted(&game->player2);
-  int p1_bj = is_blackjack(&game->player);
-  int p2_bj = is_blackjack(&game->player2);
-  int dealer_bj = is_blackjack(&game->dealer.player);
+    /* Gather bust and blackjack status for all participants */
+    int p1_bust = is_busted(&game->player);
+    int p2_bust = is_busted(&game->player2);
+    int p1_bj = is_blackjack(&game->player);
+    int p2_bj = is_blackjack(&game->player2);
+    int dealer_bj = is_blackjack(&game->dealer.player);
 
-  /* Evaluate player 1 against the dealer independently */
-  game->winner = evaluate_one_player(
-      game->player.score, game->dealer.player.score,
-      p1_bust, p1_bj, dealer_bj,
-      &game->player);
+    /* Evaluate player 1 against the dealer independently */
+    game->winner = evaluate_one_player(game->player.score, game->dealer.player.score, p1_bust,
+                                       p1_bj, dealer_bj, &game->player);
 
-  /* Evaluate player 2 against the dealer independently */
-  game->winner_p2 = evaluate_one_player(
-      game->player2.score, game->dealer.player.score,
-      p2_bust, p2_bj, dealer_bj,
-      &game->player2);
+    /* Evaluate player 2 against the dealer independently */
+    game->winner_p2 = evaluate_one_player(game->player2.score, game->dealer.player.score, p2_bust,
+                                          p2_bj, dealer_bj, &game->player2);
 }
 
 /**
@@ -147,12 +149,12 @@ void evaluate_winner_mp(Game *game) {
  * @return 1 if player 2 is busted, 0 otherwise.
  */
 int player2_hit(Game *game) {
-  /* Deal one card from the deck to player 2 */
-  Card *card = deal_card(&game->deck);
-  if (card != NULL) {
-    add_card_to_hand(&game->player2, card);
-  }
-  return is_busted(&game->player2);
+    /* Deal one card from the deck to player 2 */
+    Card *card = deal_card(&game->deck);
+    if (card != NULL) {
+        add_card_to_hand(&game->player2, card);
+    }
+    return is_busted(&game->player2);
 }
 
 /**
@@ -161,12 +163,12 @@ int player2_hit(Game *game) {
  * @return Pointer to the dealt Card, or NULL.
  */
 Card *player2_hit_get_card(Game *game) {
-  /* Deal one card and add to player 2's hand */
-  Card *card = deal_card(&game->deck);
-  if (card != NULL) {
-    add_card_to_hand(&game->player2, card);
-  }
-  return card;
+    /* Deal one card and add to player 2's hand */
+    Card *card = deal_card(&game->deck);
+    if (card != NULL) {
+        add_card_to_hand(&game->player2, card);
+    }
+    return card;
 }
 
 /**
@@ -175,9 +177,10 @@ Card *player2_hit_get_card(Game *game) {
  * @param name The name string to copy.
  */
 void mp_set_player2_name(Game *game, const char *name) {
-  if (game == NULL || name == NULL) return;
-  strncpy(game->player2.name, name, 19);
-  game->player2.name[19] = '\0';
+    if (game == NULL || name == NULL)
+        return;
+    strncpy(game->player2.name, name, 19);
+    game->player2.name[19] = '\0';
 }
 
 /**
@@ -188,10 +191,10 @@ void mp_set_player2_name(Game *game, const char *name) {
  * @param p2_bet Player 2's bet.
  */
 void apply_round_start(Game *game, int round, int p1_bet, int p2_bet) {
-  game->round = round;
-  /* Place bets for both players (deduct from chip stacks) */
-  place_bet(&game->player, p1_bet);
-  place_bet(&game->player2, p2_bet);
+    game->round = round;
+    /* Place bets for both players (deduct from chip stacks) */
+    place_bet(&game->player, p1_bet);
+    place_bet(&game->player2, p2_bet);
 }
 
 /**
@@ -203,10 +206,10 @@ void apply_round_start(Game *game, int round, int p1_bet, int p2_bet) {
  * @param p2_chips Player 2's updated chips.
  */
 void apply_round_result(Game *game, int winner, int winner_p2, int p1_chips, int p2_chips) {
-  /* Store round outcomes and update chip counts from host data */
-  game->winner = winner;
-  game->winner_p2 = winner_p2;
-  game->player.chips = p1_chips;
-  game->player2.chips = p2_chips;
-  game->game_over = 1;
+    /* Store round outcomes and update chip counts from host data */
+    game->winner = winner;
+    game->winner_p2 = winner_p2;
+    game->player.chips = p1_chips;
+    game->player2.chips = p2_chips;
+    game->game_over = 1;
 }

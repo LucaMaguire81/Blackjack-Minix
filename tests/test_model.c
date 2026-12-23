@@ -93,8 +93,8 @@ static void test_aces_downgrade_to_avoid_bust(void) {
     add_card_to_hand(&player, &ace2);
     add_card_to_hand(&player, &nine);
 
-    CHECK_EQ(player.score, 21);     // 11 + 11 + 9 becomes 1 + 11 + 9
-    CHECK(!is_blackjack(&player));  // three cards is not a natural blackjack
+    CHECK_EQ(player.score, 21);    // 11 + 11 + 9 becomes 1 + 11 + 9
+    CHECK(!is_blackjack(&player)); // three cards is not a natural blackjack
 }
 
 static void test_bust(void) {
@@ -132,9 +132,9 @@ static void test_betting(void) {
     CHECK_EQ(player.chips, 70);
     CHECK_EQ(player.bet, 30);
 
-    CHECK(!place_bet(&player, 0));           // a bet must be positive
-    CHECK(!place_bet(&player, 1000));        // cannot bet more than the stack
-    CHECK_EQ(player.chips, 70);              // failed bets leave the stack alone
+    CHECK(!place_bet(&player, 0));    // a bet must be positive
+    CHECK(!place_bet(&player, 1000)); // cannot bet more than the stack
+    CHECK_EQ(player.chips, 70);       // failed bets leave the stack alone
 }
 
 static void test_adjust_bet_respects_minimum(void) {
@@ -285,7 +285,7 @@ static void test_start_round_deals_two_each(void) {
 /* ---------------------------------------------------------------- main ---- */
 
 typedef struct {
-    const char* name;
+    const char *name;
     void (*fn)(void);
 } TestCase;
 

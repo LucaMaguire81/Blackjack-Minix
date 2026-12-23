@@ -15,21 +15,22 @@
  * @return true if the code is a repeat, false otherwise.
  */
 static inline bool keyboard_is_repeat(uint8_t code, uint8_t *last) {
-  if (code == *last) return true;
-  *last = code;
-  return false;
+    if (code == *last)
+        return true;
+    *last = code;
+    return false;
 }
 
 /** @brief High-level game actions mapped from keyboard input. */
 typedef enum {
-    ACTION_NONE,         /**< No recognised action. */
-    ACTION_HIT,          /**< Player requests another card. */
-    ACTION_STAND,        /**< Player stands with current hand. */
-    ACTION_BET_UP,       /**< Increase the current bet. */
-    ACTION_BET_DOWN,     /**< Decrease the current bet. */
-    ACTION_BET_CONFIRM,  /**< Confirm and place the current bet. */
-    ACTION_PLAY_AGAIN,   /**< Start a new round. */
-    ACTION_QUIT          /**< Exit the game. */
+    ACTION_NONE,        /**< No recognised action. */
+    ACTION_HIT,         /**< Player requests another card. */
+    ACTION_STAND,       /**< Player stands with current hand. */
+    ACTION_BET_UP,      /**< Increase the current bet. */
+    ACTION_BET_DOWN,    /**< Decrease the current bet. */
+    ACTION_BET_CONFIRM, /**< Confirm and place the current bet. */
+    ACTION_PLAY_AGAIN,  /**< Start a new round. */
+    ACTION_QUIT         /**< Exit the game. */
 } GameAction;
 
 /**

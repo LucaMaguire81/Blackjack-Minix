@@ -9,12 +9,12 @@
 
 /** @brief Represents a blackjack player. */
 typedef struct {
-    char name[20];    /**< Player's display name. */
-    Card hand[11];    /**< Cards currently in hand (max 11 for blackjack). */
-    int hand_size;    /**< Number of cards currently in hand. */
-    int score;        /**< Current hand score. */
-    int chips;        /**< Total chip count. */
-    int bet;          /**< Current round bet. */
+    char name[20]; /**< Player's display name. */
+    Card hand[11]; /**< Cards currently in hand (max 11 for blackjack). */
+    int hand_size; /**< Number of cards currently in hand. */
+    int score;     /**< Current hand score. */
+    int chips;     /**< Total chip count. */
+    int bet;       /**< Current round bet. */
 } Player;
 
 /**

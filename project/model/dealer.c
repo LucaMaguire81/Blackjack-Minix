@@ -11,8 +11,8 @@
  * @param d The dealer to initialise.
  */
 void initialize_dealer(Dealer *d) {
-  initialize_player(&d->player, "Dealer", 0);
-  d->show_first_card = 0;
+    initialize_player(&d->player, "Dealer", 0);
+    d->show_first_card = 0;
 }
 
 /**
@@ -20,7 +20,7 @@ void initialize_dealer(Dealer *d) {
  * @param d The dealer whose card to reveal.
  */
 void reveal_dealer_card(Dealer *d) {
-  d->show_first_card = 1;
+    d->show_first_card = 1;
 }
 
 /**
@@ -29,12 +29,12 @@ void reveal_dealer_card(Dealer *d) {
  * @param deck The deck to deal from.
  */
 void dealer_hit(Dealer *d, Deck *deck) {
-  /* Draw top card from deck and add to dealer's hand */
-  Card *card = deal_card(deck);
+    /* Draw top card from deck and add to dealer's hand */
+    Card *card = deal_card(deck);
 
-  if (card != NULL) {
-    add_card_to_hand(&d->player, card);
-  }
+    if (card != NULL) {
+        add_card_to_hand(&d->player, card);
+    }
 }
 
 /**
@@ -43,7 +43,7 @@ void dealer_hit(Dealer *d, Deck *deck) {
  * @return 1 if the dealer should hit, 0 otherwise.
  */
 int dealer_should_hit(Dealer *d) {
-  return d->player.score < 17;
+    return d->player.score < 17;
 }
 
 /**
@@ -53,19 +53,19 @@ int dealer_should_hit(Dealer *d) {
  * @return 1 if the dealer busted, 0 otherwise.
  */
 int dealer_play(Dealer *d, Deck *deck) {
-  /* Reveal the hidden hole card before drawing */
-  reveal_dealer_card(d);
+    /* Reveal the hidden hole card before drawing */
+    reveal_dealer_card(d);
 
-  /* Dealer must hit on 16 or below, stand on 17 or above */
-  while (dealer_should_hit(d) == 1) {
-    Card *card = deal_card(deck);
+    /* Dealer must hit on 16 or below, stand on 17 or above */
+    while (dealer_should_hit(d) == 1) {
+        Card *card = deal_card(deck);
 
-    if (card == NULL) {
-      break;
+        if (card == NULL) {
+            break;
+        }
+
+        add_card_to_hand(&d->player, card);
     }
 
-    add_card_to_hand(&d->player, card);
-  }
-
-  return is_busted(&d->player);
+    return is_busted(&d->player);
 }

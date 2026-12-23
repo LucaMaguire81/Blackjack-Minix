@@ -10,8 +10,8 @@
 /** @brief Represents the blackjack dealer. */
 typedef struct {
 
-    Player player;           /**< The dealer's hand and score (reuses Player). */
-    int show_first_card;     /**< Non-zero if the dealer's first card is face-up. */
+    Player player;       /**< The dealer's hand and score (reuses Player). */
+    int show_first_card; /**< Non-zero if the dealer's first card is face-up. */
 
 } Dealer;
 

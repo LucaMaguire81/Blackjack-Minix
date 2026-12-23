@@ -9,19 +9,20 @@
 
 /** @brief Top-level game state for single- and multi-player modes. */
 typedef struct {
-    Player player;         /**< Primary player. */
-    Player player2;        /**< Second player (used in multiplayer). */
-    Dealer dealer;         /**< The dealer. */
-    Deck deck;             /**< The card deck for the current round. */
-    int round;             /**< Current round number. */
-    int winner;            /**< Winner for player 1's hand. */
-    int winner_p2;         /**< Winner for player 2's hand (multiplayer). */
-    int game_over;         /**< Non-zero when the game has ended. */
-    int is_multiplayer;    /**< Non-zero if running in multiplayer mode. */
+    Player player;      /**< Primary player. */
+    Player player2;     /**< Second player (used in multiplayer). */
+    Dealer dealer;      /**< The dealer. */
+    Deck deck;          /**< The card deck for the current round. */
+    int round;          /**< Current round number. */
+    int winner;         /**< Winner for player 1's hand. */
+    int winner_p2;      /**< Winner for player 2's hand (multiplayer). */
+    int game_over;      /**< Non-zero when the game has ended. */
+    int is_multiplayer; /**< Non-zero if running in multiplayer mode. */
 } Game;
 
 /**
- * @brief Initialises the game by setting up the player's name, chips, and resetting the round and winner.
+ * @brief Initialises the game by setting up the player's name, chips, and resetting the round and
+ * winner.
  */
 void initialize_game(Game *game, const char *name);
 

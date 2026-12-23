@@ -11,24 +11,24 @@
 
 /** @name Hand targets for card dealing. */
 /**@{*/
-#define P1_TARGET 0    /**< Player 1 target. */
-#define P2_TARGET 1    /**< Player 2 target. */
+#define P1_TARGET 0     /**< Player 1 target. */
+#define P2_TARGET 1     /**< Player 2 target. */
 #define DEALER_TARGET 2 /**< Dealer target. */
 /**@}*/
 
 /** @name Player action values for serialisation. */
 /**@{*/
-#define ACTION_HIT_VAL   0 /**< HIT action encoded as 0. */
+#define ACTION_HIT_VAL 0   /**< HIT action encoded as 0. */
 #define ACTION_STAND_VAL 1 /**< STAND action encoded as 1. */
 /**@}*/
 
 #ifndef WIN_NONE
 /** @name Round outcome constants. */
 /**@{*/
-#define WIN_NONE    0 /**< No winner yet. */
-#define WIN_PLAYER  1 /**< Player wins the round. */
-#define WIN_DEALER  2 /**< Dealer wins the round. */
-#define WIN_TIE     3 /**< Round is a tie. */
+#define WIN_NONE 0   /**< No winner yet. */
+#define WIN_PLAYER 1 /**< Player wins the round. */
+#define WIN_DEALER 2 /**< Dealer wins the round. */
+#define WIN_TIE 3    /**< Round is a tie. */
 /**@}*/
 #endif
 

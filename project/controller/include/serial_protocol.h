@@ -9,21 +9,21 @@
 
 /** @name Protocol framing constants. */
 /**@{*/
-#define SYNC_BYTE     0xAA /**< Synchronisation byte marking packet start. */
+#define SYNC_BYTE 0xAA /**< Synchronisation byte marking packet start. */
 /**@}*/
 
 /** @name Handshake message types. */
 /**@{*/
-#define MSG_HANDSHAKE  0x01 /**< Handshake request/response. */
-#define MSG_ACK        0x02 /**< Positive acknowledgement. */
-#define MSG_NAK        0x03 /**< Negative acknowledgement. */
+#define MSG_HANDSHAKE 0x01 /**< Handshake request/response. */
+#define MSG_ACK 0x02       /**< Positive acknowledgement. */
+#define MSG_NAK 0x03       /**< Negative acknowledgement. */
 /**@}*/
 
 /** @name Game setup and betting message types. */
 /**@{*/
 #define MSG_GAME_START 0x10  /**< Game start with names and chips. */
 #define MSG_ROUND_START 0x11 /**< Round start with round number and bets. */
-#define MSG_BET_UPDATE  0x12 /**< Player bet amount update. */
+#define MSG_BET_UPDATE 0x12  /**< Player bet amount update. */
 #define MSG_BET_REQUEST 0x13 /**< Host requests remote to place a bet. */
 /**@}*/
 
@@ -35,7 +35,7 @@
 /** @name Player turn message types. */
 /**@{*/
 #define MSG_PLAYER_ACTION 0x30 /**< Player action (hit/stand). */
-#define MSG_TURN_OVER    0x31  /**< Signal that a player's turn has ended. */
+#define MSG_TURN_OVER 0x31     /**< Signal that a player's turn has ended. */
 /**@}*/
 
 /** @name Dealer turn message type. */
@@ -51,7 +51,7 @@
 /** @name Session control message types. */
 /**@{*/
 #define MSG_PLAY_AGAIN 0x70 /**< Play-again decision. */
-#define MSG_QUIT       0x80 /**< Disconnect signal. */
+#define MSG_QUIT 0x80       /**< Disconnect signal. */
 /**@}*/
 
 /**

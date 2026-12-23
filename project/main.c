@@ -9,8 +9,8 @@
 
 #include "game_controller.h"
 
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 /** @brief LCF main entry point; delegates to proj_main_loop. */
@@ -24,7 +24,7 @@ int main(int argc, char *argv[]) {
  *  @param argv Argument vector.
  *  @return 0 on success, non-zero on failure.
  */
-int (proj_main_loop)(int argc, char *argv[]) {
+int(proj_main_loop)(int argc, char *argv[]) {
 
     srand(time(NULL));
 
@@ -36,8 +36,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
         if (strncmp(argv[i], "--mode=host", 11) == 0) {
             multiplayer = 1;
             mode = 0;
-        }
-        else if (strncmp(argv[i], "--mode=remote", 13) == 0) {
+        } else if (strncmp(argv[i], "--mode=remote", 13) == 0) {
             multiplayer = 1;
             mode = 1;
         }
@@ -47,14 +46,15 @@ int (proj_main_loop)(int argc, char *argv[]) {
     if (multiplayer) {
         game_controller_set_mode(mode);
 
-        if (game_controller_init_mp(0x117) != 0) return 1;
+        if (game_controller_init_mp(0x117) != 0)
+            return 1;
 
         game_controller_run_mp();
 
         game_controller_cleanup_mp();
-    }
-    else {
-        if (game_controller_init(0x117) != 0) return 1;
+    } else {
+        if (game_controller_init(0x117) != 0)
+            return 1;
 
         game_controller_run();
 

@@ -1,8 +1,8 @@
 #include <lcom/lcf.h>
 
+#include "config.h"
 #include "mouse.h"
 #include "mouse_handler.h"
-#include "config.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -28,35 +28,41 @@ static MouseState state = {0, 0, false, false, false};
  * Reads one byte, assembles 3-byte packets, accumulates absolute
  * cursor position from deltas, and clamps to the display area.
  */
-void (mouse_ctl_ih)(void) {
-  mouse_ih();
-  if (mouse_has_error()) {
-    packet_index = 0;
-    packet_ready = false;
-    return;
-  }
+void(mouse_ctl_ih)(void) {
+    mouse_ih();
+    if (mouse_has_error()) {
+        packet_index = 0;
+        packet_ready = false;
+        return;
+    }
 
-  uint8_t byte = mouse_get_byte();
+    uint8_t byte = mouse_get_byte();
 
-  if (mouse_sync_assemble(byte, packet_bytes, &packet_index, &packet_ready) != 0)
-    return;
-  if (!packet_ready) return;
+    if (mouse_sync_assemble(byte, packet_bytes, &packet_index, &packet_ready) != 0)
+        return;
+    if (!packet_ready)
+        return;
 
-  if (mouse_parse_packet(packet_bytes, &parsed_packet) != 0) return;
+    if (mouse_parse_packet(packet_bytes, &parsed_packet) != 0)
+        return;
 
-  state.lb = parsed_packet.lb;
-  state.rb = parsed_packet.rb;
-  state.mb = parsed_packet.mb;
+    state.lb = parsed_packet.lb;
+    state.rb = parsed_packet.rb;
+    state.mb = parsed_packet.mb;
 
-  /* Accumulate mouse delta into absolute position */
-  state.x += parsed_packet.delta_x;
-  state.y -= parsed_packet.delta_y;
+    /* Accumulate mouse delta into absolute position */
+    state.x += parsed_packet.delta_x;
+    state.y -= parsed_packet.delta_y;
 
-  /* Clamp cursor position to screen boundaries */
-  if (state.x < 0)            state.x = 0;
-  if (state.y < 0)            state.y = 0;
-  if (state.x > TABLE_WIDTH)  state.x = TABLE_WIDTH;
-  if (state.y > TABLE_HEIGHT) state.y = TABLE_HEIGHT;
+    /* Clamp cursor position to screen boundaries */
+    if (state.x < 0)
+        state.x = 0;
+    if (state.y < 0)
+        state.y = 0;
+    if (state.x > TABLE_WIDTH)
+        state.x = TABLE_WIDTH;
+    if (state.y > TABLE_HEIGHT)
+        state.y = TABLE_HEIGHT;
 }
 
 /**
@@ -64,7 +70,7 @@ void (mouse_ctl_ih)(void) {
  * @return MouseState with cursor position (x, y) and button flags.
  */
 MouseState mouse_get_state(void) {
-  return state;
+    return state;
 }
 
 /**
@@ -76,9 +82,5 @@ MouseState mouse_get_state(void) {
  * @return true if the cursor is inside the rectangle with the left button held.
  */
 bool mouse_is_clicked(int x, int y, int w, int h) {
-  return state.lb
-      && state.x >= x
-      && state.x < x + w
-      && state.y >= y
-      && state.y < y + h;
+    return state.lb && state.x >= x && state.x < x + w && state.y >= y && state.y < y + h;
 }

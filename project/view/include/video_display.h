@@ -10,9 +10,9 @@
 
 #include <stdint.h>
 
+#include "config.h"
 #include "game.h"
 #include "video_gr.h"
-#include "config.h"
 
 /** @brief Initialises the video display in the requested VBE mode.
  *  @param mode VBE mode number.

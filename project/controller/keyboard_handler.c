@@ -26,8 +26,9 @@ static bool e0_prefix = false;
  * @return true if it is a make code, false otherwise.
  */
 bool keyboard_is_make(uint8_t scancode) {
-  if (scancode == KBC_2BYTE_PREFIX) return true;
-  return (scancode & BIT(7)) == 0;
+    if (scancode == KBC_2BYTE_PREFIX)
+        return true;
+    return (scancode & BIT(7)) == 0;
 }
 
 /**
@@ -48,31 +49,40 @@ bool keyboard_is_make(uint8_t scancode) {
  * @return The corresponding GameAction, or ACTION_NONE.
  */
 GameAction keyboard_map_action(uint8_t scancode) {
-  /* Check for two-byte prefix first */
-  if (scancode == KBC_2BYTE_PREFIX) {
-    e0_prefix = true;
-    return ACTION_NONE;
-  }
-
-  /* Second byte of a two-byte sequence */
-  if (e0_prefix) {
-    e0_prefix = false;
-    switch (scancode) {
-      case 0x48: return ACTION_BET_UP;
-      case 0x50: return ACTION_BET_DOWN;
-      default:   return ACTION_NONE;
+    /* Check for two-byte prefix first */
+    if (scancode == KBC_2BYTE_PREFIX) {
+        e0_prefix = true;
+        return ACTION_NONE;
     }
-  }
 
-  /* Single-byte scancodes */
-  switch (scancode) {
-    case 0x11: return ACTION_HIT;               /* w */
-    case 0x1F: return ACTION_STAND;             /* s */
-    case 0x1C: return ACTION_BET_CONFIRM;       /* Enter */
-    case 0x15: return ACTION_PLAY_AGAIN;        /* y */
-    case KBC_ESC_MAKECODE: return ACTION_QUIT;  /* ESC */
-    default:   return ACTION_NONE;
-  }
+    /* Second byte of a two-byte sequence */
+    if (e0_prefix) {
+        e0_prefix = false;
+        switch (scancode) {
+        case 0x48:
+            return ACTION_BET_UP;
+        case 0x50:
+            return ACTION_BET_DOWN;
+        default:
+            return ACTION_NONE;
+        }
+    }
+
+    /* Single-byte scancodes */
+    switch (scancode) {
+    case 0x11:
+        return ACTION_HIT; /* w */
+    case 0x1F:
+        return ACTION_STAND; /* s */
+    case 0x1C:
+        return ACTION_BET_CONFIRM; /* Enter */
+    case 0x15:
+        return ACTION_PLAY_AGAIN; /* y */
+    case KBC_ESC_MAKECODE:
+        return ACTION_QUIT; /* ESC */
+    default:
+        return ACTION_NONE;
+    }
 }
 
 /**
@@ -80,5 +90,5 @@ GameAction keyboard_map_action(uint8_t scancode) {
  * @return true if expecting a second byte.
  */
 bool keyboard_has_pending_prefix(void) {
-  return e0_prefix;
+    return e0_prefix;
 }

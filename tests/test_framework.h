@@ -12,13 +12,13 @@
 extern int test_checks;
 extern int test_failures;
 
-#define CHECK(cond)                                                    \
-    do {                                                               \
-        test_checks++;                                                 \
-        if (!(cond)) {                                                 \
-            test_failures++;                                           \
-            printf("  FAIL: %s (%s:%d)\n", #cond, __FILE__, __LINE__); \
-        }                                                              \
+#define CHECK(cond)                                                                                \
+    do {                                                                                           \
+        test_checks++;                                                                             \
+        if (!(cond)) {                                                                             \
+            test_failures++;                                                                       \
+            printf("  FAIL: %s (%s:%d)\n", #cond, __FILE__, __LINE__);                             \
+        }                                                                                          \
     } while (0)
 
 #define CHECK_EQ(a, b) CHECK((a) == (b))
