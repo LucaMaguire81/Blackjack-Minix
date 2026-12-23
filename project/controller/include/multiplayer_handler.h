@@ -35,7 +35,7 @@
 /**
  * @brief Sends a MSG_CARD_DEALT packet to the remote.
  * @param target Target identifier (0=P1, 1=P2, 2=Dealer).
- * @param card_index Deck index of the card (0–51).
+ * @param card_index Deck index of the card (0-51).
  * @return 0 on success, non-zero on failure.
  */
 int mp_send_card(uint8_t target, uint8_t card_index);
@@ -189,16 +189,16 @@ int mp_send_turn_over(void);
 int mp_receive_turn_over(void);
 
 /**
- * @brief Converts a deck index (0–51) to a Card struct.
+ * @brief Converts a deck index (0-51) to a Card struct.
  * @param index Deck index to convert.
  * @param c Output Card struct to populate.
  */
 void mp_card_index_to_card(uint8_t index, Card *c);
 
 /**
- * @brief Converts a Card struct to a deck index (0–51).
+ * @brief Converts a Card struct to a deck index (0-51).
  * @param c The Card to convert.
- * @return The deck index (0–51).
+ * @return The deck index (0-51).
  */
 uint8_t mp_card_to_index(Card *c);
 

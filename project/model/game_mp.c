@@ -24,7 +24,7 @@
  */
 static int evaluate_one_player(int player_score, int dealer_score, int player_is_bust,
                                int player_is_bj, int dealer_is_bj, Player *player) {
-    /* Player busted — dealer wins, no chip change (bet already deducted) */
+    /* Player busted: dealer wins, no chip change (bet already deducted) */
     if (player_is_bust)
         return WIN_DEALER;
 
@@ -32,35 +32,35 @@ static int evaluate_one_player(int player_score, int dealer_score, int player_is
     if (dealer_is_bj && !player_is_bj)
         return WIN_DEALER;
 
-    /* Player blackjack beats dealer non-blackjack — award 2.5x bet */
+    /* Player blackjack beats dealer non-blackjack: award 2.5x bet */
     if (player_is_bj && !dealer_is_bj) {
         player->chips += (int)(player->bet * 2.5);
         return WIN_PLAYER;
     }
 
-    /* Both have blackjack — push, return original bet */
+    /* Both have blackjack: push, return original bet */
     if (player_is_bj && dealer_is_bj) {
         player->chips += player->bet;
         return WIN_TIE;
     }
 
-    /* Dealer busted — player wins 2x bet */
+    /* Dealer busted: player wins 2x bet */
     if (dealer_score > 21) {
         player->chips += player->bet * 2;
         return WIN_PLAYER;
     }
 
-    /* Player score higher — player wins 2x bet */
+    /* Player score higher: player wins 2x bet */
     if (player_score > dealer_score) {
         player->chips += player->bet * 2;
         return WIN_PLAYER;
     }
 
-    /* Dealer score higher — dealer wins, bet is lost */
+    /* Dealer score higher: dealer wins, bet is lost */
     if (player_score < dealer_score)
         return WIN_DEALER;
 
-    /* Equal scores — push, return original bet */
+    /* Equal scores: push, return original bet */
     player->chips += player->bet;
     return WIN_TIE;
 }

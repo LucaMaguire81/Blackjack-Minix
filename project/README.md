@@ -8,7 +8,7 @@
   - [player.h / player.c](#playerh--playerc)
   - [dealer.h / dealer.c](#dealerh--dealerc)
   - [game.h / game.c](#gameh--gamec)
-  - [Entry point — main.c](#entry-point--mainc)
+  - [Entry point: main.c](#entry-point-mainc)
 - [View](#view)
   - [video_display.h / video_display.c](#videodisplayh--videodisplayc)
 - [Controller](#controller)
@@ -140,7 +140,7 @@ During the round, **player_hit()** and **player_stand()** respond to the player'
 
 The decision to use **int winner** with values 0, 1, 2, and 3 instead of a string simplifies comparisons in **evaluate_winner()** and in `main.c` where the result is displayed to the player.
 
-### Entry point — main.c
+### Entry point: main.c
 
 This file is the entry point of the program and is intentionally minimal. Its only responsibility is to initialise the controller (which in turn initialises all subsystems), start the main loop, and clean up on exit:
 
@@ -153,7 +153,7 @@ int main() {
 }
 ```
 
-All logic — the game state machine, input handling, and rendering — is delegated to the Controller, Model, and View modules, keeping `main.c` decoupled from any implementation detail.
+All logic (the game state machine, input handling, and rendering) is delegated to the Controller, Model, and View modules, keeping `main.c` decoupled from any implementation detail.
 
 ## View
 
@@ -183,7 +183,7 @@ The **keyboard_handler** interfaces with lab3's KBC module to read raw scancodes
 
 ### serial_port.h/c, serial_protocol.h/c
 
-The controller is also where the **serial port** integration lives for the multiplayer mode. The `serial_port` layer directly programs the UART (COM1 at 0x3F8, IRQ 4): it subscribes interrupts, configures baud rate and line parameters, enables the FIFO, and provides both interrupt-driven and polling-based read/write functions. On top of this, the `serial_protocol` layer implements a framed packet format with SYNC byte (`0xAA`), length, type, payload, and XOR checksum, with automatic ACK/NAK retransmission. Finally, the `multiplayer_handler` uses the protocol to send and receive game-specific messages — cards, bets, actions, round results — serialising and deserialising the data between the host and remote machines.
+The controller is also where the **serial port** integration lives for the multiplayer mode. The `serial_port` layer directly programs the UART (COM1 at 0x3F8, IRQ 4): it subscribes interrupts, configures baud rate and line parameters, enables the FIFO, and provides both interrupt-driven and polling-based read/write functions. On top of this, the `serial_protocol` layer implements a framed packet format with SYNC byte (`0xAA`), length, type, payload, and XOR checksum, with automatic ACK/NAK retransmission. Finally, the `multiplayer_handler` uses the protocol to send and receive game-specific messages such as cards, bets, actions and round results, serialising and deserialising the data between the host and remote machines.
 
 ## Multiplayer Mode (Serial Port)
 
@@ -238,7 +238,7 @@ For **both VMs**:
 
 #### 4. Start the VMs
 
-The startup order does not matter — both VMs can be started in any order.
+The startup order does not matter: both VMs can be started in any order.
 
 #### 5. (Optional) Fix NAT/SSH port conflicts
 

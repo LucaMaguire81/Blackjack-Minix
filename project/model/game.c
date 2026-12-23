@@ -54,39 +54,39 @@ void start_round(Game *game) {
  * @param game The game state.
  */
 void evaluate_winner(Game *game) {
-    /* Player busted — dealer wins */
+    /* Player busted: dealer wins */
     if (game->player.score > 21) {
         game->winner = 2;
     }
-    /* Dealer has blackjack but player does not — dealer wins */
+    /* Dealer has blackjack but player does not: dealer wins */
     else if (is_blackjack(&game->dealer.player) == 1 && is_blackjack(&game->player) == 0) {
         game->winner = 2;
     }
-    /* Player has blackjack but dealer does not — player wins 2.5x bet */
+    /* Player has blackjack but dealer does not: player wins 2.5x bet */
     else if (is_blackjack(&game->player) == 1 && is_blackjack(&game->dealer.player) == 0) {
         game->winner = 1;
         game->player.chips += (int)(game->player.bet * 2.5);
     }
-    /* Both have blackjack — push, return bet */
+    /* Both have blackjack: push, return bet */
     else if (is_blackjack(&game->player) == 1 && is_blackjack(&game->dealer.player) == 1) {
         game->winner = 3;
         game->player.chips += game->player.bet;
     }
-    /* Dealer busted — player wins 2x bet */
+    /* Dealer busted: player wins 2x bet */
     else if (game->dealer.player.score > 21) {
         game->winner = 1;
         game->player.chips += game->player.bet * 2;
     }
-    /* Player score higher — player wins 2x bet */
+    /* Player score higher: player wins 2x bet */
     else if (game->player.score > game->dealer.player.score) {
         game->winner = 1;
         game->player.chips += game->player.bet * 2;
     }
-    /* Dealer score higher — dealer wins, bet is lost */
+    /* Dealer score higher: dealer wins, bet is lost */
     else if (game->player.score < game->dealer.player.score) {
         game->winner = 2;
     }
-    /* Equal scores — push, return bet */
+    /* Equal scores: push, return bet */
     else {
         game->winner = 3;
         game->player.chips += game->player.bet;
@@ -129,7 +129,7 @@ Card *player_hit_get_card(Game *game) {
  * @param game The game state.
  */
 void player_stand(Game *game) {
-    /* Player stands — let the dealer complete their turn */
+    /* Player stands: let the dealer complete their turn */
     dealer_play(&game->dealer, &game->deck);
     evaluate_winner(game);
     game->game_over = 1;

@@ -19,8 +19,8 @@
 /** @file game_controller_mp.c
  *  @brief Multiplayer game controller: host and remote state machines over serial link.
  *
- *  Implements two parallel state machines — one for the host (Player 1) and one
- *  for the remote (Player 2) — coordinating via the serial protocol layer.
+ *  Implements two parallel state machines, one for the host (Player 1) and one
+ *  for the remote (Player 2), coordinating via the serial protocol layer.
  *  The host drives dealing, dealer play, and result evaluation; the remote
  *  receives state updates and sends player actions back.
  */
