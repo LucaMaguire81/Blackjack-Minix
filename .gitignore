@@ -1,0 +1,31 @@
+# Build output
+build/
+project/build/
+*.o
+*.a
+*.so
+*.d
+*.out
+*.dSYM/
+
+# MINIX build products
+project/proj
+
+# Doxygen output (generated on demand, never committed)
+project/docs/
+docs/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.directory
+
+# Backups and temporaries
+*.bak
+*.backup
+*.tmp
